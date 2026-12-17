@@ -583,5 +583,98 @@ body{
 })();
 </script>
 
+<!-- VEER-BACK-NAV -->
+<script>
+(function(){
+  const app = document.getElementById("app");
+  const modal = document.getElementById("modal");
+  if (!app || !modal) return;
+
+  let curDepth = 0;
+  let ignoreNextPop = false;
+  let lastExitTry = 0;
+
+  function getDepth(){
+    if (modal.classList.contains("show")) return 2;
+    if (app.classList.contains("view-course")) return 1;
+    return 0;
+  }
+
+  function showExitToast(){
+    let t = document.getElementById("veer-exit-toast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "veer-exit-toast";
+      t.style.cssText = "position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:rgba(15,23,42,.95);color:#f8fafc;border:1px solid rgba(255,255,255,.15);padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:opacity .25s;pointer-events:none;white-space:nowrap;";
+      document.body.appendChild(t);
+    }
+    t.textContent = "Exit karne ke liye dobara Back dabaye";
+    t.style.opacity = "1";
+    clearTimeout(t._tm);
+    t._tm = setTimeout(() => { t.style.opacity = "0"; }, 1800);
+  }
+
+  // Initial history base + home guard
+  history.replaceState({ _veerStep: -1 }, "");
+  history.pushState({ _veerStep: 0 }, "");
+  curDepth = getDepth();
+
+  function syncDepth(){
+    const newDepth = getDepth();
+    if (newDepth === curDepth) return;
+    if (newDepth > curDepth) {
+      for (let d = curDepth + 1; d <= newDepth; d++) {
+        history.pushState({ _veerStep: d }, "");
+      }
+      curDepth = newDepth;
+    } else {
+      const diff = curDepth - newDepth;
+      curDepth = newDepth;
+      ignoreNextPop = true;
+      history.go(-diff);
+    }
+  }
+
+  const obs = new MutationObserver(syncDepth);
+  obs.observe(app, { attributes: true, attributeFilter: ["class"] });
+  obs.observe(modal, { attributes: true, attributeFilter: ["class"] });
+
+  window.addEventListener("popstate", () => {
+    if (ignoreNextPop) {
+      ignoreNextPop = false;
+      return;
+    }
+    if (modal.classList.contains("show")) {
+      curDepth = app.classList.contains("view-course") ? 1 : 0;
+      const closeBtn = document.getElementById("modal-close");
+      if (closeBtn) closeBtn.click();
+      if (modal.classList.contains("show")) {
+        modal.classList.remove("show");
+        const mb = document.getElementById("modal-body");
+        if (mb) mb.innerHTML = "";
+      }
+      return;
+    }
+    if (app.classList.contains("view-course")) {
+      curDepth = 0;
+      const backBtn = document.getElementById("btn-back");
+      if (backBtn) backBtn.click();
+      else app.classList.remove("view-course");
+      return;
+    }
+    // Home screen par double-back exit guard
+    const now = Date.now();
+    if (now - lastExitTry < 2000) {
+      ignoreNextPop = true;
+      history.back();
+    } else {
+      lastExitTry = now;
+      showExitToast();
+      history.pushState({ _veerStep: 0 }, "");
+    }
+  });
+})();
+</script>
+<!-- /VEER-BACK-NAV -->
 </body>
 </html>

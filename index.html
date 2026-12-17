@@ -5,348 +5,197 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#05070d">
 <title>VEER FREE BATCH -- Complete Batch Library</title>
+<link rel="icon" href="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://lwfiles.mycourse.app" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap"></noscript>
 <style>
-/* ============================================
-   TOP CSS -- base, tokens, topbar, hero,
-   filters, search, grid
-   ============================================ */
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 *{margin:0;padding:0}
-
 :root{
-  --bg:#05070d;
-  --bg2:#0b1018;
-  --bg3:#101724;
-  --card:#0f1522;
-  --border:rgba(255,255,255,.08);
-  --border-2:rgba(255,255,255,.12);
-  --text:#f8fafc;
-  --muted:#94a3b8;
-  --dim:#64748b;
-  --accent:#3b82f6;
-  --accent2:#60a5fa;
-  --radius:16px;
-  --radius-lg:22px;
+  --bg:#05070d;--bg2:#0b1018;--bg3:#101724;--card:#0f1522;
+  --border:rgba(255,255,255,.08);--text:#f8fafc;--muted:#94a3b8;--dim:#64748b;
+  --accent:#3b82f6;--accent2:#60a5fa;--radius:16px;
 }
-
 html{scroll-behavior:smooth}
 body{
-  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  min-height:100vh;
-  line-height:1.55;
-  letter-spacing:-.01em;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:var(--bg);color:var(--text);min-height:100vh;line-height:1.55;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
   background-image:
     radial-gradient(ellipse 1000px 600px at 50% -100px,rgba(59,130,246,.15),transparent 60%),
     radial-gradient(ellipse 800px 400px at 90% 90%,rgba(34,211,238,.05),transparent 60%);
   background-attachment:fixed;
 }
-
-/* Topbar */
 .topbar{
-  position:sticky;top:0;z-index:50;
-  background:rgba(5,7,13,.78);
-  backdrop-filter:blur(24px) saturate(180%);
-  -webkit-backdrop-filter:blur(24px) saturate(180%);
-  border-bottom:1px solid var(--border);
-  padding:14px 20px;
+  position:sticky;top:0;z-index:50;background:rgba(5,7,13,.84);
+  backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid var(--border);padding:12px 16px;
 }
-.topbar-inner{
-  max-width:1140px;margin:0 auto;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-}
+.topbar-inner{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo{
-  display:flex;align-items:center;gap:10px;
-  font-family:'Space Grotesk',sans-serif;
-  font-weight:600;font-size:17px;letter-spacing:-.02em;
+  display:flex;align-items:center;gap:10px;min-width:0;
+  font-family:'Space Grotesk',-apple-system,sans-serif;font-weight:700;font-size:16px;letter-spacing:-.02em;
   cursor:pointer;user-select:none;
 }
 .logo-icon{
-  width:32px;height:32px;border-radius:9px;
-  background:linear-gradient(135deg,#3b82f6,#06b6d4);
-  display:grid;place-items:center;
-  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#fff;
-  box-shadow:0 4px 20px rgba(59,130,246,.4),inset 0 1px 0 rgba(255,255,255,.2);
+  width:34px;height:34px;border-radius:9px;overflow:hidden;flex-shrink:0;
+  box-shadow:0 4px 18px rgba(59,130,246,.35);border:1px solid rgba(255,255,255,.15);
 }
-.topbar-right{display:flex;align-items:center;gap:10px}
+.logo-icon img{width:100%;height:100%;object-fit:cover;display:block}
+.logo-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .badge-unlocked{
   font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
-  padding:6px 12px;border-radius:999px;
-  background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:#34d399;
-  white-space:nowrap;
+  padding:6px 12px;border-radius:999px;background:rgba(16,185,129,.12);
+  border:1px solid rgba(16,185,129,.3);color:#34d399;white-space:nowrap;
 }
 @media(max-width:560px){.badge-unlocked{display:none}}
 .topbar-wa{
-  width:38px;height:38px;border-radius:10px;
-  background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.3);color:#4ade80;
-  display:flex;align-items:center;justify-content:center;
-  font-size:16px;text-decoration:none;transition:all .2s;
+  width:38px;height:38px;border-radius:10px;background:rgba(37,211,102,.12);
+  border:1px solid rgba(37,211,102,.3);color:#4ade80;display:flex;align-items:center;justify-content:center;
+  text-decoration:none;transition:all .2s;
 }
-.topbar-wa:hover{background:rgba(37,211,102,.22);border-color:rgba(37,211,102,.5);transform:translateY(-1px)}
-
-/* Wrap */
-.wrap{
-  max-width:1140px;margin:0 auto;
-  padding:40px 20px 90px;
-}
-@media(min-width:768px){.wrap{padding:56px 32px 110px}}
-
-/* Hero */
-.hero{text-align:center;margin-bottom:40px;padding:0 10px}
+.topbar-wa:hover{background:rgba(37,211,102,.22);transform:translateY(-1px)}
+.wrap{max-width:1140px;margin:0 auto;padding:34px 18px 90px}
+@media(min-width:768px){.wrap{padding:52px 32px 110px}}
+.hero{text-align:center;margin-bottom:34px;padding:0 6px}
 .hero-tag{
-  display:inline-block;
-  padding:6px 13px;margin-bottom:18px;
-  background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);
-  border-radius:999px;
-  font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--accent2);
+  display:inline-block;padding:6px 13px;margin-bottom:16px;
+  background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);border-radius:999px;
+  font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);
 }
 .hero h1{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:clamp(30px,6vw,52px);
-  font-weight:600;letter-spacing:-.04em;line-height:1.05;
-  margin-bottom:14px;
+  font-family:'Space Grotesk',-apple-system,sans-serif;font-size:clamp(30px,6vw,52px);
+  font-weight:600;letter-spacing:-.04em;line-height:1.06;margin-bottom:14px;
   background:linear-gradient(180deg,#f8fafc 0%,#94a3b8 110%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
 }
-.hero p{
-  font-size:15px;color:var(--muted);
-  max-width:560px;margin:0 auto 22px;line-height:1.6;
-}
-@media(min-width:768px){.hero p{font-size:16px}}
+.hero p{font-size:15px;color:var(--muted);max-width:560px;margin:0 auto 20px;line-height:1.6}
 .hero-wa{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:10px 18px;border-radius:11px;
+  display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:11px;
   background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.3);color:#4ade80;
-  text-decoration:none;font-size:13px;font-weight:600;letter-spacing:-.005em;
-  transition:all .2s;
+  text-decoration:none;font-size:13px;font-weight:600;transition:all .2s;
 }
-.hero-wa i{font-size:15px}
-.hero-wa:hover{background:rgba(37,211,102,.2);border-color:rgba(37,211,102,.5);transform:translateY(-1px)}
-
-/* Filters */
-.filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px}
+.hero-wa:hover{background:rgba(37,211,102,.2);transform:translateY(-1px)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}
 .chip{
-  padding:8px 16px;border-radius:999px;
-  background:var(--card);border:1px solid var(--border);
-  color:var(--muted);
-  font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:-.005em;
-  cursor:pointer;transition:all .2s;
+  padding:8px 15px;border-radius:999px;background:var(--card);border:1px solid var(--border);
+  color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:all .15s;
 }
 .chip:hover{color:var(--text);border-color:rgba(96,165,250,.35)}
 .chip.active{background:rgba(59,130,246,.15);border-color:rgba(59,130,246,.5);color:var(--accent2)}
-
-/* Search */
 .search{
-  width:100%;max-width:520px;display:block;
-  margin:0 auto 32px;padding:14px 20px;
+  width:100%;max-width:520px;display:block;margin:0 auto 28px;padding:13px 18px;
   background:var(--card);border:1px solid var(--border);border-radius:12px;
-  color:var(--text);font-family:inherit;font-size:14.5px;font-weight:500;
-  outline:none;transition:all .2s;
+  color:var(--text);font-family:inherit;font-size:14.5px;font-weight:500;outline:none;transition:all .2s;
 }
 .search::placeholder{color:var(--dim);font-weight:400}
 .search:focus{border-color:rgba(59,130,246,.5);box-shadow:0 0 0 4px rgba(59,130,246,.1)}
-
-/* Grid */
 .grid{display:grid;grid-template-columns:1fr;gap:16px}
 @media(min-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:18px}}
 @media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr);gap:20px}}
-
-/* ============================================
-   USER'S CSS -- cards, course view, sections,
-   lessons, modal, buttons (Vivid-tuned)
-   ============================================ */
 .card{
-  background:linear-gradient(160deg,var(--card),var(--bg2));
-  border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;
-  cursor:pointer;transition:transform .15s,border-color .15s;
+  background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s;
+  content-visibility:auto;contain-intrinsic-size:320px;
 }
 .card:hover{transform:translateY(-2px);border-color:rgba(96,165,250,.35)}
 .poster{position:relative;aspect-ratio:16/10;background:#0a0f1d;overflow:hidden}
-.poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
-.card:hover .poster img{transform:scale(1.04)}
+.poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.card:hover .poster img{transform:scale(1.03)}
 .poster-badges{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap}
 .pb{
   font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px;
-  background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px);
 }
 .ribbon{
   position:absolute;top:12px;right:-28px;transform:rotate(35deg);
-  background:#22c55e;color:#052e16;font-size:10px;font-weight:800;
-  padding:4px 36px;letter-spacing:.06em;
+  background:#22c55e;color:#052e16;font-size:10px;font-weight:800;padding:4px 36px;letter-spacing:.06em;
 }
 .card-body{padding:14px 16px 18px}
 .instructor{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;
-  margin-bottom:10px;border:1px solid;
+  display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;
+  padding:4px 10px;border-radius:99px;margin-bottom:10px;border:1px solid;
 }
-.card-title{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:16px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px;
-}
+.card-title{font-family:'Space Grotesk',-apple-system,sans-serif;font-size:16px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px}
 .card-sub{font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.4}
-.card-cta{display:inline-flex;font-size:13px;font-weight:700;color:var(--accent2);letter-spacing:-.01em}
-
-.hidden{display:none!important}
-
-.view-course .hero,
-.view-course .filters,
-.view-course .search,
-.view-course #grid{display:none!important}
+.card-cta{display:inline-flex;font-size:13px;font-weight:700;color:var(--accent2)}
+.view-course .hero,.view-course .filters,.view-course .search,.view-course #grid{display:none!important}
 #course-view{display:none}
 .view-course #course-view{display:block}
-
 .back{
-  display:inline-flex;align-items:center;gap:8px;
-  margin-bottom:20px;padding:9px 16px;
+  display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;padding:9px 16px;
   background:var(--card);border:1px solid var(--border);border-radius:10px;
-  color:var(--muted);font-family:inherit;font-size:13.5px;font-weight:700;
-  cursor:pointer;transition:all .2s;letter-spacing:-.005em;
+  color:var(--muted);font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
 }
 .back:hover{color:var(--text);border-color:rgba(96,165,250,.35)}
-
 .course-head{display:grid;gap:16px;margin-bottom:22px}
 @media(min-width:720px){.course-head{grid-template-columns:280px 1fr;align-items:start}}
 .course-head .poster{border-radius:var(--radius);border:1px solid var(--border)}
-.course-head h2{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:26px;font-weight:600;letter-spacing:-.03em;
-  margin:8px 0;line-height:1.15;
-}
+.course-head h2{font-family:'Space Grotesk',-apple-system,sans-serif;font-size:25px;font-weight:600;letter-spacing:-.03em;margin:8px 0;line-height:1.15}
 .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.meta-pill{
-  font-size:12px;font-weight:700;padding:6px 10px;border-radius:99px;
-  background:var(--bg3);border:1px solid var(--border);color:var(--muted);
-}
-
+.meta-pill{font-size:12px;font-weight:700;padding:6px 10px;border-radius:99px;background:var(--bg3);border:1px solid var(--border);color:var(--muted)}
 .section{border:1px solid var(--border);border-radius:14px;margin-bottom:10px;background:var(--bg2);overflow:hidden}
 .section-h{
-  width:100%;text-align:left;padding:14px 16px;
-  background:transparent;border:none;color:var(--text);
-  font-family:inherit;font-weight:700;font-size:14px;
-  display:flex;justify-content:space-between;align-items:center;gap:12px;
-  cursor:pointer;transition:background .15s;
+  width:100%;text-align:left;padding:14px 16px;background:transparent;border:none;color:var(--text);
+  font-family:inherit;font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;
 }
 .section-h:hover{background:rgba(96,165,250,.05)}
-.section-h span.count{color:var(--dim);font-weight:600;font-size:12px}
+.section-h span.count{color:var(--dim);font-weight:600;font-size:12px;flex-shrink:0}
 .lessons{display:none;border-top:1px solid var(--border)}
 .section.open .lessons{display:block}
-
-.lesson{
-  display:flex;align-items:center;gap:12px;padding:12px 16px;
-  border-bottom:1px solid rgba(255,255,255,.04);
-  cursor:pointer;transition:background .15s;
-}
+.lesson{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.04);cursor:pointer}
 .lesson:last-child{border-bottom:none}
 .lesson:hover{background:rgba(96,165,250,.06)}
-
 .lnum{
-  width:32px;height:32px;border-radius:10px;flex-shrink:0;
-  display:grid;place-items:center;
+  width:32px;height:32px;border-radius:10px;flex-shrink:0;display:grid;place-items:center;
   font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;
   background:var(--bg3);color:var(--muted);border:1px solid var(--border);
 }
 .ltitle{flex:1;font-size:13.5px;font-weight:600;line-height:1.4}
-.ltype{
-  font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:99px;
-  text-transform:uppercase;letter-spacing:.04em;
-}
+.ltype{font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:99px;text-transform:uppercase;letter-spacing:.04em;flex-shrink:0}
 .ltype.video{background:rgba(96,165,250,.12);color:#60a5fa}
 .ltype.pdf{background:rgba(251,146,60,.12);color:#fb923c}
-
-/* Modal */
 .modal{
-  position:fixed;inset:0;z-index:100;
-  background:rgba(0,0,0,.85);
+  position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.86);
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  display:none;align-items:center;justify-content:center;padding:16px;
+  display:none;align-items:center;justify-content:center;padding:14px;
 }
 .modal.show{display:flex}
-.modal-box{
-  width:min(960px,100%);
-  background:#0b101a;border:1px solid var(--border);border-radius:18px;overflow:hidden;
-  box-shadow:0 30px 80px rgba(0,0,0,.6);
-  animation:modalIn .25s cubic-bezier(.16,1,.3,1);
-}
-@keyframes modalIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
-.modal-h{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:12px 16px;border-bottom:1px solid var(--border);gap:12px;
-}
+.modal-box{width:min(960px,100%);background:#0b101a;border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.modal-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);gap:12px}
 .modal-h strong{font-size:14px;font-weight:700}
-.modal-close{
-  border:none;background:var(--bg3);color:var(--text);
-  width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:18px;
-  transition:background .15s;
-}
-.modal-close:hover{background:rgba(255,255,255,.1)}
+.modal-close{border:none;background:var(--bg3);color:var(--text);width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:18px;flex-shrink:0}
 .modal-body{background:#000;aspect-ratio:16/9}
 .modal-body video,.modal-body iframe{width:100%;height:100%;border:0;display:block;background:#000}
 .modal-actions{padding:12px 16px;display:flex;gap:10px;flex-wrap:wrap}
-
-/* Buttons */
-.btn{
-  border:none;border-radius:11px;padding:10px 16px;
-  font-family:inherit;font-weight:700;font-size:13px;letter-spacing:-.005em;
-  cursor:pointer;text-decoration:none;
-  display:inline-flex;align-items:center;gap:6px;
-  transition:all .2s;
-}
-.btn-primary{
-  background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;
-  box-shadow:0 4px 20px rgba(59,130,246,.35),inset 0 1px 0 rgba(255,255,255,.15);
-}
-.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(59,130,246,.5),inset 0 1px 0 rgba(255,255,255,.15)}
+.btn{border:none;border-radius:11px;padding:10px 16px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff}
 .btn-ghost{background:var(--bg3);color:var(--text);border:1px solid var(--border)}
-.btn-ghost:hover{background:rgba(255,255,255,.08)}
-
-.empty{text-align:center;color:var(--dim);padding:60px 16px;font-size:14px}
-.note{
-  margin-top:32px;font-size:12px;color:var(--dim);text-align:center;line-height:1.6;
-  max-width:560px;margin-left:auto;margin-right:auto;
-}
-
-/* Floating WhatsApp */
+.empty,.loading{text-align:center;color:var(--muted);padding:46px 16px;font-size:14px}
+.note{margin-top:32px;font-size:12px;color:var(--dim);text-align:center;line-height:1.6;max-width:560px;margin-left:auto;margin-right:auto}
 .float-wa{
-  position:fixed;bottom:20px;right:20px;z-index:95;
-  width:54px;height:54px;border-radius:50%;
-  background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;
-  display:flex;align-items:center;justify-content:center;font-size:24px;
-  text-decoration:none;
-  box-shadow:0 8px 32px rgba(37,211,102,.4),inset 0 1px 0 rgba(255,255,255,.2);
-  transition:transform .3s;
+  position:fixed;bottom:20px;right:20px;z-index:95;width:54px;height:54px;border-radius:50%;
+  background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;display:flex;align-items:center;justify-content:center;
+  text-decoration:none;box-shadow:0 8px 28px rgba(37,211,102,.4);
 }
-.float-wa:hover{transform:scale(1.08)}
-
-/* Reveal */
-.card{animation:fadeUp .5s cubic-bezier(.16,1,.3,1) both}
-@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.float-wa svg{width:26px;height:26px}
 </style>
-<link rel="icon" href="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
 </head>
 <body>
 
 <div class="topbar">
   <div class="topbar-inner">
     <div class="logo" id="logo-home">
-      <div class="logo-icon" style="overflow:hidden;padding:0;background:transparent;flex-shrink:0;"><img src="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg" alt="VEER FREE BATCH" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-      <div style="white-space:nowrap;">VEER FREE BATCH</div>
+      <div class="logo-icon"><img src="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg" alt="VEER FREE BATCH" decoding="async"></div>
+      <div class="logo-name">VEER FREE BATCH</div>
     </div>
     <div class="topbar-right">
       <div class="badge-unlocked">ALL COURSES UNLOCKED</div>
-      <a href="https://whatsapp.com/channel/0029Vb9AN1hHltYJ44mLbw1R" target="_blank" rel="noopener" class="topbar-wa" aria-label="WhatsApp channel" title="Join WhatsApp channel">
-        <i class="fab fa-whatsapp"></i>
-      </a>
+      <a href="https://whatsapp.com/channel/0029Vb9AN1hHltYJ44mLbw1R" target="_blank" rel="noopener" class="topbar-wa" aria-label="WhatsApp channel" title="Join WhatsApp channel"><svg viewBox="0 0 32 32" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.45.69 4.74 1.88 6.7L3 29l6.48-1.84A12.93 12.93 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.6c-2.06 0-3.98-.6-5.6-1.63l-.4-.25-3.85 1.09 1.03-3.75-.26-.41A10.55 10.55 0 0 1 5.4 16C5.4 10.16 10.16 5.4 16 5.4S26.6 10.16 26.6 16 21.84 26.6 16 26.6zm5.82-7.92c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.67.77.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.52.27-.74.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg></a>
     </div>
   </div>
 </div>
@@ -356,24 +205,16 @@ body{
     <span class="hero-tag">Premium library · 100% free</span>
     <h1>Complete batch library.</h1>
     <p>Every premium coding batch and lecture in one place -- Alpha, Delta, Sigma, AIML. Click any batch to start learning.</p>
-    <a href="https://whatsapp.com/channel/0029Vb9AN1hHltYJ44mLbw1R" target="_blank" rel="noopener" class="hero-wa">
-      <i class="fab fa-whatsapp"></i>
-      Get new batch alerts on WhatsApp
-    </a>
+    <a href="https://whatsapp.com/channel/0029Vb9AN1hHltYJ44mLbw1R" target="_blank" rel="noopener" class="hero-wa"><svg viewBox="0 0 32 32" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.45.69 4.74 1.88 6.7L3 29l6.48-1.84A12.93 12.93 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.6c-2.06 0-3.98-.6-5.6-1.63l-.4-.25-3.85 1.09 1.03-3.75-.26-.41A10.55 10.55 0 0 1 5.4 16C5.4 10.16 10.16 5.4 16 5.4S26.6 10.16 26.6 16 21.84 26.6 16 26.6zm5.82-7.92c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.67.77.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.52.27-.74.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg> Get new batch alerts on WhatsApp</a>
   </div>
-
   <div class="filters" id="filters"></div>
-
   <input class="search" id="search" type="search" placeholder="Search Alpha, Delta, Sigma, DSA…" autocomplete="off"/>
-
   <div class="grid" id="grid"></div>
-
   <div id="course-view">
     <button type="button" class="back" id="btn-back">← All batches</button>
     <div class="course-head" id="course-head"></div>
     <div id="sections"></div>
   </div>
-
   <p class="note">Videos &amp; PDFs are streamed from the original CDN / API. Keep your internet connection on -- links remain live as long as the source site is running.</p>
 </div>
 
@@ -391,290 +232,255 @@ body{
   </div>
 </div>
 
-<a href="https://whatsapp.com/channel/0029Vb9AN1hHltYJ44mLbw1R" target="_blank" rel="noopener" class="float-wa" aria-label="Join WhatsApp channel">
-  <i class="fab fa-whatsapp"></i>
-</a>
+<a href="https://whatsapp.com/channel/0029Vb9AN1hHltYJ44mLbw1R" target="_blank" rel="noopener" class="float-wa" aria-label="Join WhatsApp channel"><svg viewBox="0 0 32 32" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.45.69 4.74 1.88 6.7L3 29l6.48-1.84A12.93 12.93 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.6c-2.06 0-3.98-.6-5.6-1.63l-.4-.25-3.85 1.09 1.03-3.75-.26-.41A10.55 10.55 0 0 1 5.4 16C5.4 10.16 10.16 5.4 16 5.4S26.6 10.16 26.6 16 21.84 26.6 16 26.6zm5.82-7.92c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.67.77.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.52.27-.74.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg></a>
 
-<!-- ============================================
-     PASTE YOUR SCRIPT HERE
-     (The full JS from your image -- includes
-     window.__CWM_DATA__, renderCards,
-     showCourse, showHome, openLesson, etc.)
-     ============================================ -->
-<script src="./data.js"></script>
 <script>
-  (function () {
-  const DATA = window.__CWM_DATA__;
-  const courses = DATA.courses || [];
-  const app = document.getElementById('app');
-  const grid = document.getElementById('grid');
-  const filtersEl = document.getElementById('filters');
-  const searchEl = document.getElementById('search');
-  const courseHead = document.getElementById('course-head');
-  const sectionsEl = document.getElementById('sections');
-  const modal = document.getElementById('modal');
-  const modalBody = document.getElementById('modal-body');
-  const modalTitle = document.getElementById('modal-title');
-  const modalOpen = document.getElementById('modal-open');
+const CATALOG = [{"id":"apna-alphabatch30","f":"apna-alphabatch30.json","title":"Alpha Batch 3.0","sub":"Java Complete DSA • 586 Lectures • 48 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/05e2153f1e10cdbe245ce6ae493910e9.jpeg","emoji":"☕","lang":"Java","langColor":"#f97316","lessons":586,"sections_count":48,"instructor":"Shraddha Didi & Aman Bhaiya","featured":true},{"id":"alpha_batch_4_0","f":"alpha_batch_4_0.json","title":"Alpha Batch 4.0","sub":"Java Complete DSA • 583 Lectures • 48 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/05e2153f1e10cdbe245ce6ae493910e9.jpeg","emoji":"☕","lang":"Java","langColor":"#f97316","lessons":583,"sections_count":48,"instructor":"Shraddha Didi & Aman Bhaiya","featured":true},{"id":"alpha_batch_5_0","f":"alpha_batch_5_0.json","title":"Alpha Batch 5.0","sub":"Java Complete DSA • 584 Lectures • 48 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/e4d6573b1f642e39216cb83ce193947c.png","emoji":"☕","lang":"Java","langColor":"#f97316","lessons":584,"sections_count":48,"instructor":"Shraddha Didi & Aman Bhaiya","featured":true},{"id":"apna-alphaextended","f":"apna-alphaextended.json","title":"Alpha Extended","sub":"Java Complete DSA • 571 Lectures • 47 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/05e2153f1e10cdbe245ce6ae493910e9.jpeg","emoji":"☕","lang":"Java","langColor":"#f97316","lessons":571,"sections_count":47,"instructor":"Shraddha Didi & Aman Bhaiya","featured":true},{"id":"alpha_plus_batch","f":"alpha_plus_batch.json","title":"Alpha Plus Batch","sub":"Java Complete DSA • 643 Lectures • 53 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/1ccad39b9529810b17c08c6cccbfe368.jpeg","emoji":"☕","lang":"Java","langColor":"#f97316","lessons":643,"sections_count":53,"instructor":"Shraddha Didi & Aman Bhaiya","featured":true},{"id":"alpha_plus_batch_4_0","f":"alpha_plus_batch_4_0.json","title":"Alpha Plus Batch 4.0","sub":"Java Complete DSA • 643 Lectures • 52 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/3b3eec8b633a147a0ae7091a9627b68c.jpg","emoji":"☕","lang":"Java","langColor":"#f97316","lessons":643,"sections_count":52,"instructor":"Shraddha Didi & Aman Bhaiya","featured":true},{"id":"alpha_plus_batch_5_0","f":"alpha_plus_batch_5_0.json","title":"Alpha Plus Batch 5.0","sub":"Java Complete DSA • 627 Lectures • 52 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/6ecac0dd0801f9bf7884636227047c3b.jpg","emoji":"☕","lang":"Java","langColor":"#f97316","lessons":627,"sections_count":52,"instructor":"Shraddha Didi & Aman Bhaiya","featured":true},{"id":"alpha_plus_batch_5_0_c","f":"alpha_plus_batch_5_0_c.json","title":"Alpha Plus Batch 5.0 (C++)","sub":"C++ DSA & STL • 703 Lectures • 56 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/2f9fbdfc0cdebe2427e963f5e6f95154.jpg","emoji":"⚡","lang":"C++","langColor":"#0284c7","lessons":703,"sections_count":56,"instructor":"Shraddha Didi & Aman Bhaiya","featured":true},{"id":"alpha_plus_batch_6_0","f":"alpha_plus_batch_6_0.json","title":"Alpha Plus Batch 6.0","sub":"Java Complete DSA • 630 Lectures • 52 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/f620eb7b9c09b44c473933ce6ff60bbd.jpg","emoji":"☕","lang":"Java","langColor":"#f97316","lessons":630,"sections_count":52,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"alpha_plus_batch_7_0_c","f":"alpha_plus_batch_7_0_c.json","title":"Alpha Plus Batch 7.0 (C++)","sub":"C++ DSA & STL • 702 Lectures • 56 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/40abef3f9b93396930c2b7b926411d59.jpg","emoji":"⚡","lang":"C++","langColor":"#0284c7","lessons":702,"sections_count":56,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"alpha_plus_batch_7_0_java","f":"alpha_plus_batch_7_0_java.json","title":"Alpha Plus Batch 7.0 (Java)","sub":"Java Complete DSA • 628 Lectures • 52 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/c56dc46c2834c93c7e9cf5f730950271.jpg","emoji":"☕","lang":"Java","langColor":"#f97316","lessons":628,"sections_count":52,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"apna-alphareadyba","f":"apna-alphareadyba.json","title":"Alpha Ready (Batch 1)","sub":"Java Complete DSA • 583 Lectures • 49 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/d9bd3d3072e7df86be3f00f545c83514.jpeg","emoji":"☕","lang":"Java","langColor":"#f97316","lessons":583,"sections_count":49,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"c_dsa","f":"c_dsa.json","title":"C++ DSA","sub":"C++ DSA & STL • 308 Lectures • 31 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/77762a4186facc042a8aae0c392a9558.png","emoji":"⚡","lang":"C++","langColor":"#0284c7","lessons":308,"sections_count":31,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"complete_aiml_batch","f":"complete_aiml_batch.json","title":"Complete AIML Batch","sub":"AI / Machine Learning • 726 Lectures • 60 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/41679818bf72503f093891db82aa4616.jpg","emoji":"🤖","lang":"Python & AI","langColor":"#10b981","lessons":726,"sections_count":60,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"delta_5_0","f":"delta_5_0.json","title":"Delta 5.0","sub":"MERN & Full-Stack Web • 781 Lectures • 67 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/baa2f0a94a964dc64393d902a7a2bdef.jpg","emoji":"🌐","lang":"Full-Stack Web","langColor":"#eab308","lessons":781,"sections_count":67,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"delta_6_0","f":"delta_6_0.json","title":"Delta 6.0","sub":"MERN & Full-Stack Web • 774 Lectures • 68 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/8333601c1d3ec04a9c5269c91c1678da.jpg","emoji":"🌐","lang":"Full-Stack Web","langColor":"#eab308","lessons":774,"sections_count":68,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"delta_7_0","f":"delta_7_0.json","title":"Delta 7.0","sub":"MERN & Full-Stack Web • 785 Lectures • 70 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/943987ea62224e306442a8ddbfd7f42c.jpg","emoji":"🌐","lang":"Full-Stack Web","langColor":"#eab308","lessons":785,"sections_count":70,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"delta_8_0","f":"delta_8_0.json","title":"Delta 8.0","sub":"MERN & Full-Stack Web • 780 Lectures • 69 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/e1e98c6945639a09dcf446d70ca03955.jpg","emoji":"🌐","lang":"Full-Stack Web","langColor":"#eab308","lessons":780,"sections_count":69,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"delta_9_0","f":"delta_9_0.json","title":"Delta 9.0","sub":"MERN & Full-Stack Web • 453 Lectures • 49 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/e1e98c6945639a09dcf446d70ca03955.jpg","emoji":"🌐","lang":"Full-Stack Web","langColor":"#eab308","lessons":453,"sections_count":49,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"delta_batch_2_0","f":"delta_batch_2_0.json","title":"Delta Batch 2.0","sub":"MERN & Full-Stack Web • 780 Lectures • 68 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/348be6248ba2ed4c6de2e8450ca380e8.png","emoji":"🌐","lang":"Full-Stack Web","langColor":"#eab308","lessons":780,"sections_count":68,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"delta_batch_3_0","f":"delta_batch_3_0.json","title":"Delta Batch 3.0","sub":"MERN & Full-Stack Web • 782 Lectures • 68 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/e797bd18500eea5e2654b9cb02a57c1c.jpeg","emoji":"🌐","lang":"Full-Stack Web","langColor":"#eab308","lessons":782,"sections_count":68,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"apna-deltaextende","f":"apna-deltaextende.json","title":"Delta Extended","sub":"MERN & Full-Stack Web • 771 Lectures • 66 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/e4af8a911f5ddde287c6f700836bd3ad.jpeg","emoji":"🌐","lang":"Full-Stack Web","langColor":"#eab308","lessons":771,"sections_count":66,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"delta_feb_24","f":"delta_feb_24.json","title":"Delta Feb'24","sub":"MERN & Full-Stack Web • 783 Lectures • 68 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/d3259f98407f99bbb8ac98246a562f24.png","emoji":"🌐","lang":"Full-Stack Web","langColor":"#eab308","lessons":783,"sections_count":68,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"prime_2_0_aiml_batch","f":"prime_2_0_aiml_batch.json","title":"Prime 2.0  AIML Batch","sub":"AI / Machine Learning • 623 Lectures • 54 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/86504d3479f2740022a10c6e95455fb6.jpg","emoji":"🤖","lang":"Python & AI","langColor":"#10b981","lessons":623,"sections_count":54,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"prime_aiml_batch","f":"prime_aiml_batch.json","title":"Prime AIML Batch","sub":"AI / Machine Learning • 751 Lectures • 60 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/8869a5c4c20a79bcc52a0a5e7dc1dbc1.jpg","emoji":"🤖","lang":"Python & AI","langColor":"#10b981","lessons":751,"sections_count":60,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"sigma_10","f":"sigma_10.json","title":"Sigma 10","sub":"MERN & Full-Stack Web • 781 Lectures • 70 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/445e6871778f9ff2c33b90ae9bc63656.jpg","emoji":"🌐","lang":"Full-Stack Web","langColor":"#eab308","lessons":781,"sections_count":70,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"apna-sigma110","f":"apna-sigma110.json","title":"Sigma 11.0","sub":"MERN & Full-Stack Web • 629 Lectures • 53 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/a592a05df20f1e645643849fea5e7ff6.jpg","emoji":"🌐","lang":"Full-Stack Web","langColor":"#eab308","lessons":629,"sections_count":53,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"apna-sigma12","f":"apna-sigma12.json","title":"Sigma 12","sub":"MERN & Full-Stack Web • 731 Lectures • 62 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/abd20f729e8c48365379a57685c11309.jpg","emoji":"🌐","lang":"Full-Stack Web","langColor":"#eab308","lessons":731,"sections_count":62,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"apna-sigma40","f":"apna-sigma40.json","title":"Sigma 4.0","sub":"MERN & Full-Stack Web • 782 Lectures • 69 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/eb15bdc38912d6abc97ccb057dc40925.jpg","emoji":"🌐","lang":"Full-Stack Web","langColor":"#eab308","lessons":782,"sections_count":69,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"apna-sigma50","f":"apna-sigma50.json","title":"Sigma 5.0","sub":"MERN & Full-Stack Web • 648 Lectures • 53 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/e26d7335287c0593eed9bae13ab0dd1e.jpg","emoji":"🌐","lang":"Full-Stack Web","langColor":"#eab308","lessons":648,"sections_count":53,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"apna-sigma60","f":"apna-sigma60.json","title":"Sigma 6.0","sub":"MERN & Full-Stack Web • 774 Lectures • 68 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/df1eebe6d544879f1ea440354f7b4060.jpg","emoji":"🌐","lang":"Full-Stack Web","langColor":"#eab308","lessons":774,"sections_count":68,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"apna-sigma80","f":"apna-sigma80.json","title":"Sigma 8.0","sub":"MERN & Full-Stack Web • 774 Lectures • 68 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/eef8f63bde4dffea39866dc8d2739af7.jpg","emoji":"🌐","lang":"Full-Stack Web","langColor":"#eab308","lessons":774,"sections_count":68,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"sigma_feb_24_development","f":"sigma_feb_24_development.json","title":"Sigma Feb'24 (Development)","sub":"MERN & Full-Stack Web • 784 Lectures • 68 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/c9fb53d9dbd41985d183c0cf67058baf.jpeg","emoji":"🌐","lang":"Full-Stack Web","langColor":"#eab308","lessons":784,"sections_count":68,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"sigma_prime","f":"sigma_prime.json","title":"Sigma Prime","sub":"AI / Machine Learning • 782 Lectures • 70 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/2b011d174737d29c41157578a608f32e.jpg","emoji":"🤖","lang":"Python & AI","langColor":"#10b981","lessons":782,"sections_count":70,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"apna-sigmaprime20","f":"apna-sigmaprime20.json","title":"Sigma Prime 2.0","sub":"AI / Machine Learning • 623 Lectures • 53 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/78edf74a8892bc0d171077da220894dd.jpg","emoji":"🤖","lang":"Python & AI","langColor":"#10b981","lessons":623,"sections_count":53,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false},{"id":"apna-sigmax","f":"apna-sigmax.json","title":"SigmaX","sub":"MERN & Full-Stack Web • 265 Lectures • 28 Categories","poster":"https://lwfiles.mycourse.app/62a6cd5e1e9e2fbf212d608d-public/3a24dae2ced5f3f9fe24910c6cae519b.jpg","emoji":"🌐","lang":"Full-Stack Web","langColor":"#eab308","lessons":265,"sections_count":28,"instructor":"Shraddha Didi & Aman Bhaiya","featured":false}];
+const cache = new Map();
+const app = document.getElementById("app");
+const grid = document.getElementById("grid");
+const filtersEl = document.getElementById("filters");
+const searchEl = document.getElementById("search");
+const courseHead = document.getElementById("course-head");
+const sectionsEl = document.getElementById("sections");
+const modal = document.getElementById("modal");
+const modalTitle = document.getElementById("modal-title");
+const modalBody = document.getElementById("modal-body");
+const modalOpen = document.getElementById("modal-open");
 
-  let activeLang = 'all';
-  let activeCourse = null;
+let activeLang = "All";
+let activeCourse = null;
+let curSections = [];
+let lastExitTry = 0;
 
-  const langs = ['all', ...Array.from(new Set(courses.map(c => c.lang).filter(Boolean)))];
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+}
 
-  function esc(s) {
-    const d = document.createElement('div');
-    d.textContent = s == null ? '' : String(s);
-    return d.innerHTML;
+function prefetchCourse(c){
+  if (!c || cache.has(c.id)) return;
+  const p = fetch("./courses/" + encodeURIComponent(c.f))
+    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .catch(err => { cache.delete(c.id); throw err; });
+  cache.set(c.id, p);
+}
+
+function renderFilters(){
+  const counts = new Map();
+  for (const c of CATALOG) counts.set(c.lang, (counts.get(c.lang) || 0) + 1);
+  const items = [["All", CATALOG.length], ...counts.entries()];
+  filtersEl.innerHTML = items.map(([k, n]) =>
+    `<button type="button" class="chip${k === activeLang ? " active" : ""}" data-lang="${esc(k)}">${esc(k)} ${n}</button>`
+  ).join("");
+}
+
+function renderCards(){
+  const q = searchEl.value.trim().toLowerCase();
+  const list = CATALOG.filter(c => {
+    if (activeLang !== "All" && c.lang !== activeLang) return false;
+    if (!q) return true;
+    return (c.title + " " + c.sub + " " + c.lang + " " + c.instructor).toLowerCase().includes(q);
+  });
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty">No matching batches found.</div>';
+    return;
   }
-
-  function renderFilters() {
-    filtersEl.innerHTML = langs.map(l => {
-      const count = l === 'all' ? courses.length : courses.filter(c => c.lang === l).length;
-      const label = l === 'all' ? `All ${count}` : `${l} ${count}`;
-      return `<button type="button" class="chip${activeLang===l?' active':''}" data-lang="${esc(l)}">${esc(label)}</button>`;
-    }).join('');
-  }
-
-  function filtered() {
-    const q = (searchEl.value || '').trim().toLowerCase();
-    return courses.filter(c => {
-      if (activeLang !== 'all' && c.lang !== activeLang) return false;
-      if (!q) return true;
-      const blob = `${c.title} ${c.sub} ${c.lang} ${c.instructor}`.toLowerCase();
-      return blob.includes(q);
-    });
-  }
-
-  function renderGrid() {
-    const list = filtered();
-    if (!list.length) {
-      grid.innerHTML = `<div class="empty">Koi batch nahi mila.</div>`;
-      return;
-    }
-    grid.innerHTML = list.map(c => `
-      <article class="card" data-id="${esc(c.id)}">
-        <div class="poster">
-          ${c.poster ? `<img src="${esc(c.poster)}" alt="" loading="lazy"/>` : ''}
-          ${c.featured ? `<div class="ribbon">FEATURED</div>` : ''}
-          <div class="poster-badges">
-            <span class="pb" style="color:${esc(c.langColor)}">${esc(c.emoji)} ${esc(c.lang)}</span>
-            <span class="pb">${esc(c.lessons)} lessons</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="instructor" style="color:${esc(c.langColor)};border-color:${esc(c.langColor)}40;background:${esc(c.langColor)}18">
-            🎓 ${esc(c.instructor || 'Instructor')}
-          </div>
-          <div class="card-title">${esc(c.title)}</div>
-          <div class="card-sub">${esc(c.sub)}</div>
-          <div class="card-cta">Start Learning →</div>
-        </div>
-      </article>
-    `).join('');
-  }
-
-  function showHome() {
-    activeCourse = null;
-    app.classList.remove('view-course');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function showCourse(id) {
-    const c = courses.find(x => x.id === id);
-    if (!c) return;
-    activeCourse = c;
-    app.classList.add('view-course');
-    courseHead.innerHTML = `
-      <div class="poster">${c.poster ? `<img src="${esc(c.poster)}" alt=""/>` : ''}</div>
-      <div>
-        <div class="instructor" style="color:${esc(c.langColor)};border-color:${esc(c.langColor)}40;background:${esc(c.langColor)}18">
-          🎓 ${esc(c.instructor || '')}
-        </div>
-        <h2>${esc(c.title)}</h2>
-        <p style="color:var(--muted)">${esc(c.sub)}</p>
-        <div class="meta-row">
-          <span class="meta-pill">${esc(c.emoji)} ${esc(c.lang)}</span>
-          <span class="meta-pill">${esc(c.lessons)} lectures</span>
-          <span class="meta-pill">${esc(c.sections_count)} sections</span>
+  grid.innerHTML = list.map((c, i) => {
+    const col = c.langColor || "#60a5fa";
+    const imgAttr = i < 2 ? 'loading="eager" fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
+    return `<div class="card" data-id="${esc(c.id)}">
+      <div class="poster">
+        <img src="${esc(c.poster)}" alt="${esc(c.title)}" ${imgAttr}>
+        ${c.featured ? '<div class="ribbon">FEATURED</div>' : ''}
+        <div class="poster-badges">
+          <span class="pb">${esc(c.emoji)} ${esc(c.lang)}</span>
+          <span class="pb">${c.lessons} Lectures</span>
         </div>
       </div>
-    `;
-    sectionsEl.innerHTML = (c.sections || []).map((s, si) => `
-      <div class="section${si===0?' open':''}" data-si="${si}">
-        <button type="button" class="section-h">
-          <span>${esc(s.t || 'Section')}</span>
-          <span class="count">${(s.l||[]).length} items ▾</span>
-        </button>
-        <div class="lessons">
-          ${(s.l||[]).map(les => {
-            const ty = (les.ty || 'video').toLowerCase();
-            return `<div class="lesson" data-url="${esc(les.u||'')}" data-type="${esc(ty)}" data-title="${esc(les.t||'')}">
-              <div class="lnum">${esc(les.n || '')}</div>
-              <div class="ltitle">${esc(les.t || 'Untitled')}</div>
-              <div class="ltype ${ty==='pdf'?'pdf':'video'}">${ty==='pdf'?'PDF':'Video'}</div>
-            </div>`;
-          }).join('')}
-        </div>
+      <div class="card-body">
+        ${c.instructor ? `<div class="instructor" style="color:${esc(col)};border-color:${esc(col)}44;background:${esc(col)}16">${esc(c.instructor)}</div>` : ''}
+        <div class="card-title">${esc(c.title)}</div>
+        <div class="card-sub">${esc(c.sub)}</div>
+        <div class="card-cta">Start Learning →</div>
       </div>
-    `).join('');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    </div>`;
+  }).join("");
+}
+
+function renderSections(sections){
+  curSections = sections || [];
+  if (!curSections.length) {
+    sectionsEl.innerHTML = '<div class="empty">No lectures found in this batch.</div>';
+    return;
   }
+  sectionsEl.innerHTML = curSections.map((s, si) => {
+    const lessons = s.l || s.lessons || [];
+    const rows = lessons.map((item, li) => {
+      const ty = (item.ty || item.type || "video").toLowerCase();
+      return `<div class="lesson" data-si="${si}" data-li="${li}">
+        <div class="lnum">${item.n != null ? item.n : li + 1}</div>
+        <div class="ltitle">${esc(item.t || item.title)}</div>
+        <span class="ltype ${ty === "pdf" ? "pdf" : "video"}">${esc(ty)}</span>
+      </div>`;
+    }).join("");
+    return `<div class="section${si === 0 ? " open" : ""}">
+      <button type="button" class="section-h">
+        <span>${esc(s.t || s.title)}</span>
+        <span class="count">${lessons.length} items</span>
+      </button>
+      <div class="lessons">${rows}</div>
+    </div>`;
+  }).join("");
+}
 
-  function openLesson(url, type, title) {
-    if (!url) return;
-    modalTitle.textContent = title || 'Lecture';
-    modalOpen.href = url;
-    modalBody.innerHTML = '';
-    if ((type || '').toLowerCase() === 'pdf' || url.includes('drive.google.com')) {
-      const iframe = document.createElement('iframe');
-      iframe.src = url;
-      iframe.allow = 'fullscreen';
-      modalBody.appendChild(iframe);
-    } else {
-      const video = document.createElement('video');
-      video.controls = true;
-      video.playsInline = true;
-      video.autoplay = true;
-      video.src = url;
-      video.onerror = () => {
-        modalBody.innerHTML = `<div class="empty" style="padding:24px">Direct play fail ho sakta hai (CDN). <br/><br/>
-          <a class="btn btn-primary" href="${esc(url)}" target="_blank" rel="noopener">Open video link ↗</a></div>`;
-      };
-      modalBody.appendChild(video);
-    }
-    modal.classList.add('show');
+async function openCourse(id, pushHist = true){
+  const c = CATALOG.find(x => x.id === id);
+  if (!c) return;
+  activeCourse = c;
+  if (pushHist && !app.classList.contains("view-course")) {
+    history.pushState({ step: 1, id }, "");
   }
-
-  function closeModal() {
-    modal.classList.remove('show');
-    modalBody.innerHTML = '';
+  app.classList.add("view-course");
+  window.scrollTo(0, 0);
+  const col = c.langColor || "#60a5fa";
+  courseHead.innerHTML = `
+    <div class="poster"><img src="${esc(c.poster)}" alt="${esc(c.title)}" decoding="async"></div>
+    <div>
+      ${c.instructor ? `<div class="instructor" style="color:${esc(col)};border-color:${esc(col)}44;background:${esc(col)}16">${esc(c.instructor)}</div>` : ''}
+      <h2>${esc(c.title)}</h2>
+      <p style="color:var(--muted);font-size:14px">${esc(c.sub)}</p>
+      <div class="meta-row">
+        <span class="meta-pill">${esc(c.emoji)} ${esc(c.lang)}</span>
+        <span class="meta-pill">${c.lessons} Lectures</span>
+        <span class="meta-pill">${c.sections_count} Sections</span>
+      </div>
+    </div>`;
+  sectionsEl.innerHTML = '<div class="loading">Loading lectures…</div>';
+  try {
+    prefetchCourse(c);
+    const sections = await cache.get(c.id);
+    if (activeCourse && activeCourse.id === c.id) renderSections(sections);
+  } catch (e) {
+    sectionsEl.innerHTML = '<div class="empty">Lectures load nahi ho paye. Refresh karke dobara try karo.</div>';
   }
+}
 
-  filtersEl.addEventListener('click', e => {
-    const btn = e.target.closest('[data-lang]');
-    if (!btn) return;
-    activeLang = btn.getAttribute('data-lang');
-    renderFilters();
-    renderGrid();
-  });
-  searchEl.addEventListener('input', renderGrid);
-  grid.addEventListener('click', e => {
-    const card = e.target.closest('[data-id]');
-    if (card) showCourse(card.getAttribute('data-id'));
-  });
-  document.getElementById('btn-back').addEventListener('click', showHome);
-  document.getElementById('logo-home').addEventListener('click', showHome);
-  sectionsEl.addEventListener('click', e => {
-    const head = e.target.closest('.section-h');
-    if (head) {
-      head.parentElement.classList.toggle('open');
-      return;
-    }
-    const les = e.target.closest('.lesson');
-    if (les) openLesson(les.getAttribute('data-url'), les.getAttribute('data-type'), les.getAttribute('data-title'));
-  });
-  document.getElementById('modal-close').addEventListener('click', closeModal);
-  document.getElementById('modal-close2').addEventListener('click', closeModal);
-  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+function showHomeUI(){
+  activeCourse = null;
+  app.classList.remove("view-course");
+  window.scrollTo(0, 0);
+}
 
+function openLesson(item){
+  const u = item.u || item.url || "";
+  const ty = (item.ty || item.type || "video").toLowerCase();
+  modalTitle.textContent = item.t || item.title || "Lecture";
+  modalOpen.href = u;
+  const cleanUrl = u.split("?")[0].toLowerCase();
+  let mediaHtml = "";
+  if (ty === "pdf" || cleanUrl.endsWith(".pdf") || u.includes("drive.google.com")) {
+    mediaHtml = `<iframe src="${esc(u)}" allowfullscreen></iframe>`;
+  } else if (/\.(bin|mp4|webm|mov|m4v)$/.test(cleanUrl)) {
+    mediaHtml = `<video controls autoplay playsinline preload="metadata" src="${esc(u)}"></video>`;
+  } else {
+    let embed = u;
+    const yt = u.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=)([\w-]+)/);
+    if (yt) embed = "https://www.youtube.com/embed/" + yt[1] + "?autoplay=1";
+    mediaHtml = `<iframe src="${esc(embed)}" allowfullscreen allow="autoplay; fullscreen; picture-in-picture"></iframe>`;
+  }
+  modalBody.innerHTML = mediaHtml;
+  if (!modal.classList.contains("show")) {
+    history.pushState({ step: 2 }, "");
+    modal.classList.add("show");
+  }
+}
+
+function closeModalUI(){
+  modal.classList.remove("show");
+  modalBody.innerHTML = "";
+}
+
+function showExitToast(){
+  let t = document.getElementById("veer-exit-toast");
+  if (!t) {
+    t = document.createElement("div");
+    t.id = "veer-exit-toast";
+    t.style.cssText = "position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:rgba(15,23,42,.95);color:#f8fafc;border:1px solid rgba(255,255,255,.15);padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:opacity .25s;pointer-events:none;white-space:nowrap;";
+    document.body.appendChild(t);
+  }
+  t.textContent = "Exit karne ke liye dobara Back dabaye";
+  t.style.opacity = "1";
+  clearTimeout(t._tm);
+  t._tm = setTimeout(() => { t.style.opacity = "0"; }, 1800);
+}
+
+// Events
+filtersEl.addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  activeLang = btn.dataset.lang;
   renderFilters();
-  renderGrid();
-})();
+  renderCards();
+});
+
+searchEl.addEventListener("input", renderCards);
+
+grid.addEventListener("pointerdown", e => {
+  const card = e.target.closest(".card");
+  if (!card) return;
+  const c = CATALOG.find(x => x.id === card.dataset.id);
+  if (c) prefetchCourse(c);
+}, { passive: true });
+
+grid.addEventListener("click", e => {
+  const card = e.target.closest(".card");
+  if (card) openCourse(card.dataset.id, true);
+});
+
+sectionsEl.addEventListener("click", e => {
+  const sh = e.target.closest(".section-h");
+  if (sh) { sh.parentElement.classList.toggle("open"); return; }
+  const row = e.target.closest(".lesson");
+  if (!row) return;
+  const s = curSections[Number(row.dataset.si)];
+  const item = (s && (s.l || s.lessons) || [])[Number(row.dataset.li)];
+  if (item) openLesson(item);
+});
+
+document.getElementById("btn-back").addEventListener("click", () => history.back());
+document.getElementById("logo-home").addEventListener("click", () => {
+  if (modal.classList.contains("show")) { history.go(-2); }
+  else if (app.classList.contains("view-course")) { history.back(); }
+});
+document.getElementById("modal-close").addEventListener("click", () => history.back());
+document.getElementById("modal-close2").addEventListener("click", () => history.back());
+modal.addEventListener("click", e => { if (e.target === modal) history.back(); });
+
+// Single-step Back Navigation
+history.replaceState({ step: -1 }, "");
+history.pushState({ step: 0 }, "");
+
+window.addEventListener("popstate", () => {
+  if (modal.classList.contains("show")) {
+    closeModalUI();
+    return;
+  }
+  if (app.classList.contains("view-course")) {
+    showHomeUI();
+    return;
+  }
+  const now = Date.now();
+  if (now - lastExitTry < 2000) {
+    history.back();
+  } else {
+    lastExitTry = now;
+    showExitToast();
+    history.pushState({ step: 0 }, "");
+  }
+});
+
+renderFilters();
+renderCards();
 </script>
-
-<!-- VEER-BACK-NAV -->
-<script>
-(function(){
-  const app = document.getElementById("app");
-  const modal = document.getElementById("modal");
-  if (!app || !modal) return;
-
-  let curDepth = 0;
-  let ignoreNextPop = false;
-  let lastExitTry = 0;
-
-  function getDepth(){
-    if (modal.classList.contains("show")) return 2;
-    if (app.classList.contains("view-course")) return 1;
-    return 0;
-  }
-
-  function showExitToast(){
-    let t = document.getElementById("veer-exit-toast");
-    if (!t) {
-      t = document.createElement("div");
-      t.id = "veer-exit-toast";
-      t.style.cssText = "position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:rgba(15,23,42,.95);color:#f8fafc;border:1px solid rgba(255,255,255,.15);padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:opacity .25s;pointer-events:none;white-space:nowrap;";
-      document.body.appendChild(t);
-    }
-    t.textContent = "Exit karne ke liye dobara Back dabaye";
-    t.style.opacity = "1";
-    clearTimeout(t._tm);
-    t._tm = setTimeout(() => { t.style.opacity = "0"; }, 1800);
-  }
-
-  // Initial history base + home guard
-  history.replaceState({ _veerStep: -1 }, "");
-  history.pushState({ _veerStep: 0 }, "");
-  curDepth = getDepth();
-
-  function syncDepth(){
-    const newDepth = getDepth();
-    if (newDepth === curDepth) return;
-    if (newDepth > curDepth) {
-      for (let d = curDepth + 1; d <= newDepth; d++) {
-        history.pushState({ _veerStep: d }, "");
-      }
-      curDepth = newDepth;
-    } else {
-      const diff = curDepth - newDepth;
-      curDepth = newDepth;
-      ignoreNextPop = true;
-      history.go(-diff);
-    }
-  }
-
-  const obs = new MutationObserver(syncDepth);
-  obs.observe(app, { attributes: true, attributeFilter: ["class"] });
-  obs.observe(modal, { attributes: true, attributeFilter: ["class"] });
-
-  window.addEventListener("popstate", () => {
-    if (ignoreNextPop) {
-      ignoreNextPop = false;
-      return;
-    }
-    if (modal.classList.contains("show")) {
-      curDepth = app.classList.contains("view-course") ? 1 : 0;
-      const closeBtn = document.getElementById("modal-close");
-      if (closeBtn) closeBtn.click();
-      if (modal.classList.contains("show")) {
-        modal.classList.remove("show");
-        const mb = document.getElementById("modal-body");
-        if (mb) mb.innerHTML = "";
-      }
-      return;
-    }
-    if (app.classList.contains("view-course")) {
-      curDepth = 0;
-      const backBtn = document.getElementById("btn-back");
-      if (backBtn) backBtn.click();
-      else app.classList.remove("view-course");
-      return;
-    }
-    // Home screen par double-back exit guard
-    const now = Date.now();
-    if (now - lastExitTry < 2000) {
-      ignoreNextPop = true;
-      history.back();
-    } else {
-      lastExitTry = now;
-      showExitToast();
-      history.pushState({ _veerStep: 0 }, "");
-    }
-  });
-})();
-</script>
-<!-- /VEER-BACK-NAV -->
 </body>
 </html>
